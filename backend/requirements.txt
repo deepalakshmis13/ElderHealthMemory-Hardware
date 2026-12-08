@@ -1,0 +1,15 @@
+# Runtime (Python 3.11)
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+beanie==2.2.0
+pymongo==4.20.2
+pydantic==2.14.4
+pydantic-settings==2.16.4
+email-validator==2.4.0
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+tzdata==2026.6  # IANA time zones for zoneinfo (needed on Windows)
+firebase-admin==7.8.0  # Phase 4: Realtime Database + custom tokens (backend only)
+python-multipart==0.0.34  # Phase 7: file uploads (prescription images)
+numpy==2.4.6  # Phase 7: CRNN inference (weights exported from the user's PyTorch checkpoint)
+pillow==13.0.0  # Phase 7: image decoding, validation and cropping

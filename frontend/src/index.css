@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Larger base size for older users; everything scales from this. */
+html {
+  font-size: 17px;
+}
+@media (min-width: 640px) {
+  html {
+    font-size: 18px;
+  }
+}
+body {
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+}
+
+/* Patient (senior) pages: a step larger again. */
+.senior {
+  font-size: 1.06rem;
+}

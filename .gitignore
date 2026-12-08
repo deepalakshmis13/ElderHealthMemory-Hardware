@@ -1,0 +1,42 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+coverage/
+
+# Local MongoDB data used for development
+.localdb/
+
+# Editors / OS
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+
+# Firebase: service-account keys must never be committed (keep them outside the repo)
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+firebase-debug.log
+database-debug.log
+firebase/.emulator-data/
+
+# Device simulator local state (contains the simulated device's token)
+simulator/state/
+
+# Private uploaded files (prescription images, voice clips)
+backend/storage/

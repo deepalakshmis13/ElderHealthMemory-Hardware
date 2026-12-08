@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "registry": {
+      ".read": false,
+      ".write": false
+    },
+
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null && auth.uid === 'device_' + $deviceId && auth.token.device_id === $deviceId && root.child('registry').child($deviceId).child('active').val() === true",
+
+        "config": { ".write": false },
+        "doses": { ".write": false },
+        "commands": { ".write": false },
+        "event_acks": { ".write": false },
+
+        "status": {
+          ".write": "auth != null && auth.uid === 'device_' + $deviceId && auth.token.device_id === $deviceId && root.child('registry').child($deviceId).child('active').val() === true",
+          ".validate": "newData.hasChildren(['last_seen', 'queue_len'])",
+          "last_seen": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "queue_len": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000" },
+          "battery_pct": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "wifi_rssi": { ".validate": "newData.isNumber() && newData.val() >= -127 && newData.val() <= 0" },
+          "storage_free_kb": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "time_valid": { ".validate": "newData.isBoolean()" },
+          "config_version": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+          "firmware_version": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "$other": { ".validate": false }
+        },
+
+        "events": {
+          "$eventId": {
+            ".write": "auth != null && auth.uid === 'device_' + $deviceId && auth.token.device_id === $deviceId && root.child('registry').child($deviceId).child('active').val() === true && !data.exists() && newData.exists()",
+            ".validate": "$eventId.matches(/^[A-Za-z0-9_-]{4,64}$/) && newData.hasChildren(['event_id', 'type', 'occurred_at']) && (newData.hasChild('dose_key') || newData.hasChild('dose_id'))",
+            "event_id": { ".validate": "newData.val() === $eventId" },
+            "type": { ".validate": "newData.isString() && newData.val().matches(/^(triggered|acknowledged|snoozed|no_response)$/)" },
+            "dose_key": { ".validate": "newData.isString() && newData.val().length <= 64" },
+            "dose_id": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{24}$/)" },
+            "occurred_at": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "config_version": { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "time_source": { ".validate": "newData.isString() && newData.val().matches(/^(ntp|rtc)$/)" },
+            "$other": { ".validate": false }
+          }
+        },
+
+        "command_acks": {
+          "$cmdId": {
+            ".write": "auth != null && auth.uid === 'device_' + $deviceId && auth.token.device_id === $deviceId && root.child('registry').child($deviceId).child('active').val() === true && !data.exists() && root.child('devices').child($deviceId).child('commands').child($cmdId).exists()",
+            ".validate": "newData.hasChildren(['done_at'])",
+            "done_at": { ".validate": "newData.isNumber() && newData.val() === now" },
+            "result": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
